@@ -62,6 +62,19 @@
 </div>
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
+// 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
+var PAGE_VER = "2026-11-29d"; // 每次改這個檔案都要換
+(function () {
+  try {
+    if (sessionStorage.getItem("wbVerChecked")) return;
+    sessionStorage.setItem("wbVerChecked", "1");
+    fetch(location.pathname + "?ver=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var m = t.match(/PAGE_VER = "([^"]+)"/);
+        if (m && m[1] !== PAGE_VER) location.replace(location.pathname + "?v=" + encodeURIComponent(m[1]));
+      }).catch(function () {});
+  } catch (e) {}
+})();
 // 名字記在入口頁這邊（網址固定，不會因為程式更新而忘記）
 var BASE = "https://script.google.com/macros/s/AKfycbyqkFQWddcEoWRnX6XZbS-I0FlLfBKHBeqwefQoBWiyRO1Nj6GnPXrAIHOUKbBLHcof/exec";
 var MEMBERS = ["總監", "小男孩", "雜工"];

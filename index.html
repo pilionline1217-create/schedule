@@ -27,24 +27,24 @@
     filter:blur(22px);opacity:.5}
   #splash .bg{position:absolute;inset:0;z-index:-1;
     background:linear-gradient(rgba(246,238,227,.35),rgba(246,238,227,.55)),
-      url("https://lh3.googleusercontent.com/d/19z4_0vgidSUedVYD9uYk11qHNOnGQszP=w1080") 80% 100%/auto 84% no-repeat;
-    -webkit-mask-image:linear-gradient(transparent 16%,#000 27%);mask-image:linear-gradient(transparent 16%,#000 27%)}
+      url("https://lh3.googleusercontent.com/d/19z4_0vgidSUedVYD9uYk11qHNOnGQszP=w1080") 80% 100%/auto 87% no-repeat;
+    -webkit-mask-image:linear-gradient(transparent 13%,#000 24%);mask-image:linear-gradient(transparent 13%,#000 24%)}
   #splash.hide{opacity:0;pointer-events:none}
-  #splash .logo{flex:none;width:min(190px,50vw);height:auto;aspect-ratio:720/622;border-radius:22px;box-shadow:0 6px 24px rgba(120,80,30,.18);
+  #splash .logo{flex:none;width:min(150px,40vw);height:auto;aspect-ratio:720/538;border-radius:18px;box-shadow:0 6px 24px rgba(120,80,30,.18);
     animation:pop .9s cubic-bezier(.3,1.6,.5,1) both, wig 2.4s 1s ease-in-out infinite}
   @keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
   @keyframes wig{0%,70%,100%{transform:none}76%{transform:rotate(-6deg) translateY(-6px)}84%{transform:rotate(5deg) translateY(-3px)}92%{transform:rotate(-2deg)}}
-  #splash .card{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px;padding:22px 26px 20px;
-    width:min(300px,82vw);box-sizing:border-box;border-radius:22px;background:rgba(255,250,243,.86);
+  #splash .card{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px;padding:28px 28px 24px;
+    width:min(360px,90vw);box-sizing:border-box;border-radius:22px;background:rgba(255,250,243,.86);
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(120,80,30,.14);animation:up .6s .2s both}
-  #splash .hi{font-size:24px;font-weight:700;letter-spacing:.06em;animation:up .6s .3s both}
-  #splash .t{font-size:15px;font-weight:700;letter-spacing:.14em;color:#c8641a;animation:up .6s .38s both}
-  #splash .day{font-size:15px;line-height:1.6;color:#2b2622;text-align:center;text-wrap:balance;margin-top:4px;animation:up .6s .46s both}
+  #splash .hi{font-size:28px;font-weight:700;letter-spacing:.06em;animation:up .6s .3s both}
+  #splash .t{font-size:17px;font-weight:700;letter-spacing:.14em;color:#c8641a;animation:up .6s .38s both}
+  #splash .day{font-size:17px;line-height:1.6;color:#2b2622;text-align:center;text-wrap:balance;margin-top:4px;animation:up .6s .46s both}
   @keyframes up{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
   .load{width:100%;margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:up .6s .55s both}
-  .bar{width:100%;height:8px;border-radius:99px;background:rgba(232,160,74,.22);overflow:hidden}
+  .bar{width:100%;height:10px;border-radius:99px;background:rgba(232,160,74,.22);overflow:hidden}
   .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e8a04a,#c8641a);transition:width .5s ease}
-  .msg{font-size:14px;color:#7a6e61;min-height:1.6em;transition:opacity .25s}
+  .msg{font-size:16px;color:#7a6e61;min-height:1.6em;transition:opacity .25s}
   .msg.fade{opacity:0}
   @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
@@ -52,7 +52,7 @@
 <body>
 <div id="splash">
   <div class="bg"></div>
-  <img class="logo" src="logo-full.png" alt="賣當當 minefood 賣健康的便當">
+  <img class="logo" src="logo.png" alt="賣當當 賣健康的便當">
   <div class="card">
     <div class="hi" id="hi">嗨！</div>
     <div class="t">賣當當 每日行程表</div>
@@ -63,7 +63,7 @@
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
 // 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
-var PAGE_VER = "2026-11-29d"; // 每次改這個檔案都要換
+var PAGE_VER = "2026-11-29e"; // 每次改這個檔案都要換
 (function () {
   try {
     if (sessionStorage.getItem("wbVerChecked")) return;

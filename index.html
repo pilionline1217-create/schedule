@@ -23,11 +23,11 @@
     padding:calc(env(safe-area-inset-top,0px) + 2.5vh) 0 calc(env(safe-area-inset-bottom,0px) + 4vh);
     font-family:"Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:#2b2622}
   #splash::before{content:"";position:absolute;inset:-40px;z-index:-2;
-    background:url("https://lh3.googleusercontent.com/d/19z4_0vgidSUedVYD9uYk11qHNOnGQszP=w1080") center/cover no-repeat;
+    background:var(--photo) center/cover no-repeat;
     filter:blur(22px);opacity:.5}
   #splash .bg{position:absolute;inset:0;z-index:-1;
     background:linear-gradient(rgba(246,238,227,.35),rgba(246,238,227,.55)),
-      url("https://lh3.googleusercontent.com/d/19z4_0vgidSUedVYD9uYk11qHNOnGQszP=w1080") 80% 100%/auto 87% no-repeat;
+      var(--photo) var(--px,50%) 100%/auto 87% no-repeat;
     -webkit-mask-image:linear-gradient(transparent 13%,#000 24%);mask-image:linear-gradient(transparent 13%,#000 24%)}
   #splash.hide{opacity:0;pointer-events:none}
   #splash .logo{flex:none;width:min(150px,40vw);height:auto;aspect-ratio:720/538;border-radius:18px;box-shadow:0 6px 24px rgba(120,80,30,.18);
@@ -63,7 +63,7 @@
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
 // 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
-var PAGE_VER = "2026-11-29e"; // 每次改這個檔案都要換
+var PAGE_VER = "2026-11-29f"; // 每次改這個檔案都要換
 (function () {
   try {
     if (sessionStorage.getItem("wbVerChecked")) return;
@@ -118,10 +118,20 @@ function hideSplash() {
   setTimeout(function () { clearInterval(msgTimer); document.getElementById("splash").className = "hide"; }, 450);
 }
 // 讀取畫面至少停 2 秒、等照片也載好；最多 15 秒就收起來
+// 背景照片輪流：每次打開換下一張（px 是人在照片裡的左右位置）
+var PHOTOS = [{ src: "bg1.jpg", px: "80%" }, { src: "bg2.jpg", px: "50%" }, { src: "bg3.jpg", px: "55%" }];
+var PHOTO = PHOTOS[0];
+try {
+  var pi = (parseInt(localStorage.getItem("wbBg") || "-1", 10) + 1) % PHOTOS.length;
+  localStorage.setItem("wbBg", pi); PHOTO = PHOTOS[pi];
+} catch (e) { PHOTO = PHOTOS[Math.floor(Math.random() * PHOTOS.length)]; }
+var splashEl = document.getElementById("splash");
+splashEl.style.setProperty("--photo", 'url("' + PHOTO.src + '")');
+splashEl.style.setProperty("--px", PHOTO.px);
 var t0 = Date.now(), appReady = false, photoReady = false;
 var photo = new Image();
 photo.onload = photo.onerror = function () { photoReady = true; maybeHide(); };
-photo.src = "https://lh3.googleusercontent.com/d/19z4_0vgidSUedVYD9uYk11qHNOnGQszP=w1080";
+photo.src = PHOTO.src;
 function maybeHide() {
   if (!appReady || !photoReady) return;
   setTimeout(hideSplash, Math.max(0, 2000 - (Date.now() - t0)));

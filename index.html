@@ -46,28 +46,6 @@
   .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e8a04a,#c8641a);transition:width .5s ease}
   .msg{font-size:16px;color:#7a6e61;min-height:1.6em;transition:opacity .25s}
   .msg.fade{opacity:0}
-  /* 2026-12-07 活潑一點（只用 CSS，不多下載東西，不影響讀取速度） */
-  /* 背景照片慢慢放大 */
-  #splash .bg{animation:zoom 9s ease-out both;transform-origin:var(--px,50%) 100%}
-  @keyframes zoom{0%{transform:scale(1)}100%{transform:scale(1.07)}}
-  /* 打招呼的表情揮一揮 */
-  #splash .wave{display:inline-block;transform-origin:70% 80%;animation:wave 1.6s .9s ease-in-out 2}
-  @keyframes wave{0%,100%{transform:none}15%{transform:rotate(18deg)}30%{transform:rotate(-10deg)}45%{transform:rotate(14deg)}60%{transform:rotate(-4deg)}}
-  /* 進度條：斜條紋在跑，最前面坐一個便當 */
-  .bar{overflow:visible;position:relative}
-  .bar i{position:relative;background:linear-gradient(90deg,#e8a04a,#c8641a);
-    background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px),linear-gradient(90deg,#e8a04a,#c8641a);
-    background-size:22px 22px,100% 100%;animation:stripe .7s linear infinite}
-  @keyframes stripe{0%{background-position:0 0,0 0}100%{background-position:22px 0,0 0}}
-  .bar i::after{content:"🍱";position:absolute;right:-12px;top:50%;font-size:22px;line-height:1;
-    transform:translateY(-55%);animation:hop .5s ease-in-out infinite alternate}
-  @keyframes hop{0%{transform:translateY(-55%) rotate(-8deg)}100%{transform:translateY(-95%) rotate(8deg)}}
-  /* 兩側飄上來的小東西（只在左右邊，不擋到照片中間的人） */
-  .fx{position:absolute;bottom:-40px;z-index:0;font-size:24px;opacity:0;pointer-events:none;animation:rise linear forwards}
-  @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.85}80%{opacity:.85}100%{transform:translateY(-85vh) rotate(var(--r,20deg));opacity:0}}
-  #splash .card,#splash .logo{position:relative;z-index:1}
-  #splash.done .card{animation:yay .45s ease-out both}
-  @keyframes yay{0%{transform:none}40%{transform:scale(1.04)}100%{transform:none}}
   @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
 </head>
@@ -85,7 +63,7 @@
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
 // 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
-var PAGE_VER = "2026-12-07b"; // 每次改這個檔案都要換
+var PAGE_VER = "2026-12-07c"; // 每次改這個檔案都要換
 (function () {
   try {
     if (sessionStorage.getItem("wbVerChecked")) return;
@@ -113,13 +91,7 @@ var who = MEMBERS.indexOf(me) >= 0 ? me : "";
 var hi = h < 5 ? "還沒睡？辛苦了 🌙" : h < 11 ? "早安" + (who ? "，" + who : "") + " ☀️" :
   h < 14 ? "午安" + (who ? "，" + who : "") + " 🍱" : h < 18 ? "下午好" + (who ? "，" + who : "") + " ☕" :
   "晚安" + (who ? "，" + who : "") + " 🌙";
-// 最後一個表情包起來，讓它揮一揮
-(function () {
-  var el = document.getElementById("hi"), i = hi.lastIndexOf(" ");
-  if (i < 0) { el.textContent = hi; return; }
-  el.textContent = hi.slice(0, i + 1);
-  var w = document.createElement("span"); w.className = "wave"; w.textContent = hi.slice(i + 1); el.appendChild(w);
-})();
+document.getElementById("hi").textContent = hi;
 var DAY = [
   ["週日，休息也是工作的一部分 🛋️", "週日～看看下週要準備什麼"],
   ["週一，慢慢暖機就好 💪", "新的一週，從第一個勾開始"],
@@ -129,7 +101,16 @@ var DAY = [
   ["週五，再拚一天就休息 🙌", "週五了，收工前記得檢查"],
   ["週六公休還點進來，太認真了 😆", "週六好好放鬆 🌿"]
 ];
-document.getElementById("day").textContent = pick(DAY[wd]);
+// 依名字講專屬的一句（2026-12-07 店家要「講話有個性」；要加句子直接往陣列裡加）
+var PERSON = {
+  "總監": ["總監駕到，廚房開工 🔥", "總監，今天的味道交給你了 👨‍🍳", "總監辛苦了，先喝口水再開始",
+    "總監，火候跟進度都靠你了"],
+  "屁溝少女": ["屁溝少女上線！大家坐好 😎", "今天的打勾數就靠妳了 💪", "屁溝少女來了，事情要變少了",
+    "妳來了，行程表都亮起來了 ✨"],
+  "雜工": ["萬能雜工報到 🧰", "雜工出動，沒有做不到的事", "沒有雜工，就沒有今天 🙏",
+    "今天也是什麼都會的一天"]
+};
+document.getElementById("day").textContent = who && PERSON[who] && Math.random() < .7 ? pick(PERSON[who]) : pick(DAY[wd]);
 // 讀取中輪播的小句子（隨機順序）
 var MSGS = ["🍱 把便當盒排整齊…", "📋 翻開今天的行程…", "✅ 數一數要打勾的事…", "🥢 擺好筷子…",
   "🧊 確認冰箱有關好…", "📦 清點今天的預訂…", "🔪 磨一下刀…", "🧾 把待辦排整齊…"];
@@ -144,31 +125,10 @@ var msgTimer = setInterval(function () {
 var pct = 0, barEl = document.getElementById("barFill");
 var barTimer = setInterval(function () { pct += (90 - pct) * 0.12; barEl.style.width = pct + "%"; }, 300);
 document.getElementById("app").src = BASE + (MEMBERS.indexOf(me) >= 0 ? "?me=" + encodeURIComponent(me) : "");
-// 兩側飄上來的小東西
-var FX = ["🍱", "🥢", "🍗", "🥦", "🍚", "✨", "🌶️", "🥚"];
-var fxTimer = null;
-(function () {
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var sp = document.getElementById("splash");
-  function one() {
-    var s = document.createElement("span"); s.className = "fx"; s.textContent = pick(FX);
-    var left = Math.random() < .5;
-    s.style.left = (left ? 2 + Math.random() * 12 : 84 + Math.random() * 12) + "%";
-    s.style.fontSize = (18 + Math.random() * 14) + "px";
-    s.style.setProperty("--r", (Math.random() * 80 - 40) + "deg");
-    s.style.animationDuration = (3.2 + Math.random() * 1.8) + "s";
-    sp.appendChild(s);
-    setTimeout(function () { s.remove(); }, 5200);
-  }
-  one(); fxTimer = setInterval(one, 450);
-})();
-var hiding = false;
 function hideSplash() {
-  if (hiding) return; hiding = true;
   clearInterval(barTimer); barEl.style.width = "100%";
-  clearInterval(msgTimer); msgEl.className = "msg"; msgEl.textContent = "✨ 好了！";
-  var sp = document.getElementById("splash"); sp.className = "done";
-  setTimeout(function () { clearInterval(fxTimer); sp.className = "hide"; }, 550);
+  msgEl.textContent = "✨ 好了！";
+  setTimeout(function () { clearInterval(msgTimer); document.getElementById("splash").className = "hide"; }, 450);
 }
 // 讀取畫面至少停 2 秒、等照片也載好；最多 15 秒就收起來
 // 背景照片輪流：每次打開換下一張（px 是人在照片裡的左右位置）

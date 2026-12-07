@@ -63,7 +63,7 @@
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
 // 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
-var PAGE_VER = "2026-11-29f"; // 每次改這個檔案都要換
+var PAGE_VER = "2026-12-07a"; // 每次改這個檔案都要換
 (function () {
   try {
     if (sessionStorage.getItem("wbVerChecked")) return;
@@ -77,9 +77,13 @@ var PAGE_VER = "2026-11-29f"; // 每次改這個檔案都要換
 })();
 // 名字記在入口頁這邊（網址固定，不會因為程式更新而忘記）
 var BASE = "https://script.google.com/macros/s/AKfycbyqkFQWddcEoWRnX6XZbS-I0FlLfBKHBeqwefQoBWiyRO1Nj6GnPXrAIHOUKbBLHcof/exec";
-var MEMBERS = ["總監", "小男孩", "雜工"];
+var MEMBERS = ["總監", "屁溝少女", "雜工"];
+var RENAMED = { "小男孩": "屁溝少女" }; // 改過暱稱的，手機記得的舊名字自動換新
 var me = "";
-try { me = localStorage.getItem("wbMe") || ""; } catch (e) {}
+try {
+  me = localStorage.getItem("wbMe") || "";
+  if (RENAMED[me]) { me = RENAMED[me]; localStorage.setItem("wbMe", me); }
+} catch (e) {}
 // ---- 讀取畫面：依時段打招呼、依星期幾說一句、讀取中輪播小句子 ----
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 var now = new Date(), h = now.getHours(), wd = now.getDay(); // 0 = 週日

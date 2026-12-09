@@ -63,7 +63,7 @@
 <iframe id="app" title="賣當當 每日行程表" allow="clipboard-write"></iframe>
 <script>
 // 版本檢查：手機主畫面會留舊的頁面，打開時偷偷看線上有沒有新版，有就自動重新整理一次
-var PAGE_VER = "2026-12-07c"; // 每次改這個檔案都要換
+var PAGE_VER = "2026-12-09a"; // 每次改這個檔案都要換
 (function () {
   try {
     if (sessionStorage.getItem("wbVerChecked")) return;
@@ -77,8 +77,8 @@ var PAGE_VER = "2026-12-07c"; // 每次改這個檔案都要換
 })();
 // 名字記在入口頁這邊（網址固定，不會因為程式更新而忘記）
 var BASE = "https://script.google.com/macros/s/AKfycbyqkFQWddcEoWRnX6XZbS-I0FlLfBKHBeqwefQoBWiyRO1Nj6GnPXrAIHOUKbBLHcof/exec";
-var MEMBERS = ["總監", "屁溝少女", "雜工"];
-var RENAMED = { "小男孩": "屁溝少女" }; // 改過暱稱的，手機記得的舊名字自動換新
+var MEMBERS = ["總監", "小男孩", "雜工"];
+var RENAMED = { "屁溝少女": "小男孩" }; // 改過暱稱的，手機記得的舊名字自動換新
 var me = "";
 try {
   me = localStorage.getItem("wbMe") || "";
@@ -105,8 +105,8 @@ var DAY = [
 var PERSON = {
   "總監": ["總監駕到，廚房開工 🔥", "總監，今天的味道交給你了 👨‍🍳", "總監辛苦了，先喝口水再開始",
     "總監，火候跟進度都靠你了"],
-  "屁溝少女": ["屁溝少女上線！大家坐好 😎", "今天的打勾數就靠妳了 💪", "屁溝少女來了，事情要變少了",
-    "妳來了，行程表都亮起來了 ✨"],
+  "小男孩": ["小男孩上線！大家坐好 😎", "今天的打勾數就靠你了 💪", "小男孩來了，事情要變少了",
+    "你來了，行程表都亮起來了 ✨"],
   "雜工": ["萬能雜工報到 🧰", "雜工出動，沒有做不到的事", "沒有雜工，就沒有今天 🙏",
     "今天也是什麼都會的一天"]
 };
